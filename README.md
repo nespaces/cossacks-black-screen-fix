@@ -1,8 +1,10 @@
 # Cossacks black screen fix for Windows
 
-[Download ZIP](https://github.com/nespaces/cossacks-black-screen-fix/archive/refs/heads/main.zip) · [По-русски](#русский) · [Report a result](https://github.com/nespaces/cossacks-black-screen-fix/issues)
+[Download ZIP](https://github.com/nespaces/cossacks-black-screen-fix/releases/download/v1.0.0/Black-Screen-Fix-v1.0.0.zip) · [По-русски](#русский) · [Report a result](https://github.com/nespaces/cossacks-black-screen-fix/issues)
 
-**Back to War 1.35 (Steam)** — launch **bin/dmcr.exe directly** after installation. The Steam launcher csbtw.exe left a splash screen over the menu in our test.
+**Installation for all five games** — extract either release ZIP directly into the main game folder. Both tools find **bin** automatically.
+
+**Launching Back to War 1.35 (Steam)** — open **bin/dmcr.exe directly** after installation. The Steam launcher csbtw.exe left a splash screen over the menu in our test.
 
 | Game | Steam | GOG |
 | --- | --- | --- |
@@ -20,14 +22,14 @@ Tests ran on one PC with an RTX 4070. Multiplayer, long sessions and repeated ma
 
 [Download Speed Control](https://github.com/nespaces/cossacks-black-screen-fix/releases/download/v1.0.0/Speed-Control-v1.0.0.zip) · [Instructions and test scope](SPEED.md)
 
-Close the game and place Speed.cmd and speed.ps1 beside dmcr.exe. Run Speed.cmd and try 1 (mild), 2 (medium) or 3 (slower). Choose 0 to restore. This uses native game settings independently of the graphics fix. American Conquest support is experimental.
+Close the game and extract Speed.cmd and speed.ps1 directly into the main game folder. The script finds bin automatically. Run Speed.cmd and try 1 (mild), 2 (medium) or 3 (slower). Choose 0 to restore. This uses native game settings independently of the graphics fix. American Conquest support is experimental.
 
 ## Install
 
 Requires Windows PowerShell 5.1, internet access and a writable game folder.
 
 1. Close the games and open the installation folder. In Steam choose Manage → Browse local files.
-2. Extract the ZIP somewhere separate. Copy **Install.cmd**, **Restore.cmd**, **fix.ps1** and **btw-bridge.dll** together into the game folder. For Steam Back to War use the folder containing bin or bin itself. For other games use the folder containing dmcr.exe and the original mdraw.dll.
+2. Extract the ZIP contents directly into the main game folder. Keep **Install.cmd** in that folder. Both tools find the **bin** subfolder automatically.
 3. Run **Install.cmd** and wait for “Installed”. For Steam Back to War open **bin/dmcr.exe**. For all five GOG games open **dmcr.exe** directly. Other games start as usual.
 4. To undo, close the game and run **Restore.cmd** before verifying game files or installing another patch. It restores the original DLL, removes the Steam Back to War ddraw.dll and saves ddraw.ini as ddraw.ini.saved-… .
 
@@ -46,7 +48,9 @@ Thanks to [cnc-ddraw contributors](https://github.com/FunkyFr3sh/cnc-ddraw) and 
 
 ## Русский
 
-**«Казаки: Снова война» 1.35 из Steam** — после установки запускай **bin\dmcr.exe** напрямую. При запуске через csbtw.exe заставка оставалась поверх меню. В оконном режиме при прямом запуске игрок подтвердил работу мыши и загрузку карты. В остальных Steam-версиях из таблицы проверено главное меню.
+**Установка для всех пяти игр** — распакуй содержимое выбранного архива прямо в корень игры. Оба скрипта сами найдут **bin**.
+
+**Запуск «Казаков: Снова война» 1.35 из Steam** — после установки запускай **bin\dmcr.exe** напрямую. При запуске через csbtw.exe заставка оставалась поверх меню. В оконном режиме при прямом запуске игрок подтвердил работу мыши и загрузку карты. В остальных Steam-версиях из таблицы проверено главное меню.
 
 **GOG** — все пять игр открыли главное меню без чёрного экрана при прямом запуске **dmcr.exe** из папки игры. Во всех пяти играх используется **mdraw.dll**.
 
@@ -64,12 +68,12 @@ Thanks to [cnc-ddraw contributors](https://github.com/FunkyFr3sh/cnc-ddraw) and 
 
 [Скачать отдельный архив скорости](https://github.com/nespaces/cossacks-black-screen-fix/releases/download/v1.0.0/Speed-Control-v1.0.0.zip) · [Инструкция и результаты проверки](SPEED.md#русский)
 
-Закрой игру, положи Speed.cmd и speed.ps1 рядом с dmcr.exe и запусти Speed.cmd. Выбери 1, 2 или 3 для замедления, 0 для отката. Для American Conquest режим экспериментальный. Установка графического фикса не меняет скорость.
+Закрой игру, распакуй Speed.cmd и speed.ps1 прямо в корень игры и запусти Speed.cmd. Скрипт сам найдёт bin. Выбери 1, 2 или 3 для замедления, 0 для отката. Для American Conquest режим экспериментальный. Установка графического фикса не меняет скорость.
 
 ### Установка графического фикса
 
 1. Закрой игры. В Steam открой «Управление» → «Просмотреть локальные файлы».
-2. [Скачай ZIP](https://github.com/nespaces/cossacks-black-screen-fix/archive/refs/heads/main.zip) и распакуй отдельно. Скопируй **Install.cmd**, **Restore.cmd**, **fix.ps1** и **btw-bridge.dll** в папку игры. Для Back to War из Steam подходит корень игры или bin. Для остальных игр нужна папка с dmcr.exe и оригинальной mdraw.dll.
+2. [Скачай ZIP](https://github.com/nespaces/cossacks-black-screen-fix/releases/download/v1.0.0/Black-Screen-Fix-v1.0.0.zip) и распакуй содержимое прямо в корень игры. **Install.cmd** должен лежать в этой папке. Оба скрипта сами найдут **bin**.
 3. Запусти **Install.cmd**. Дождись «Installed». Для загрузки cnc-ddraw нужен интернет. В Back to War из Steam открывай **bin\dmcr.exe**. Во всех пяти играх из GOG запускай **dmcr.exe** из папки игры.
 4. Для отката закрой игру и запусти **Restore.cmd** до проверки файлов в Steam или GOG. Скрипт вернёт оригинальную библиотеку и сохранит настройки отдельным файлом.
 
