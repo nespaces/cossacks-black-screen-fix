@@ -48,3 +48,19 @@ Keep the other upstream profile entries. No game executables, proprietary DLLs o
 Если уже есть резервная копия или другой графический патч, установка остановится. Не удаляй резервную копию. Перед запуском можно проверить код всех трёх файлов. Разрешение на выполнение скрипта действует только в запущенном процессе PowerShell.
 
 [Сообщи о результате](https://github.com/nespaces/cossacks-black-screen-fix/issues) — укажи игру, магазин, версию Windows, видеокарту и удалось ли открыть меню и начать партию. Не прикладывай файлы игры.
+
+## Back to War — Steam build 2684
+
+**No reliable fix confirmed.** The installer now stops in both the Steam game folder and its bin subfolder. Keep the original csemu.dll.
+
+| Test on Windows with RTX 4070 | Result |
+| --- | --- |
+| cnc-ddraw 7.1.0.0 with GDI and resolutions=0 | Loading error for 1024×768×8 |
+| DDrawCompat 0.7.2 placed in bin | Same error. No log confirming it loaded |
+| Windows 7 compatibility on csbtw.exe | Black screen |
+| 16-bit color or 256 colors with fullscreen optimizations disabled on dmcr.exe | Black screen |
+| 256 colors alone on dmcr.exe | Menu visible once in three launches. Two black screens |
+
+The last test used Properties → Compatibility → Reduced color mode → 8-bit (256) color on bin/dmcr.exe. The installer leaves these settings alone. If testing manually, record the original setting and restore it afterward. Please report repeat launches and whether a map loads.
+
+**Back to War в Steam.** Режим 256 цветов для bin/dmcr.exe показал меню только в одном из трёх запусков. Два других запуска дали чёрный экран. Установщик распознаёт игру и завершается без изменений. Не заменяй csemu.dll.

@@ -2,8 +2,12 @@ param([string]$GameDir = $PSScriptRoot, [switch]$Restore)
 $ErrorActionPreference = 'Stop'
 $env:PSModulePath = "$PSHOME\Modules;$env:ProgramFiles\WindowsPowerShell\Modules"
 Set-Location -LiteralPath $GameDir
+if ((Test-Path -LiteralPath 'bin\csbtw.exe' -PathType Leaf) -or
+    (Test-Path -LiteralPath 'csbtw.exe' -PathType Leaf)) {
+    throw 'Steam Back to War uses csemu.dll. This mdraw.dll installer does not support it. No changes made. See README.'
+}
 if (!(Test-Path -LiteralPath dmcr.exe -PathType Leaf)) { throw 'Choose the game folder containing dmcr.exe.' }
-if (Get-Process dmcr -ErrorAction SilentlyContinue) { throw 'Close all DMCR games first.' }
+if (Get-Process dmcr,csbtw -ErrorAction SilentlyContinue) { throw 'Close all DMCR games first.' }
 $hash = '85E0F7D530DFDA134793A57CB3E76B0287DCC96892EE57162DD68F47283B03A9'
 $backup = 'mdraw.dll.original'
 if ($Restore) {
