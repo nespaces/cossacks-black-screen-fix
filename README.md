@@ -7,11 +7,12 @@ For classic DMCR games that start with a black screen. Requires Windows PowerShe
 | Game | Steam | GOG |
 | --- | --- | --- |
 | Cossacks: The Art of War | Main menu verified on RTX 4070 | Untested |
-| Cossacks: Back to War | Untested | Untested |
-| Cossacks: European Wars | Untested | Untested |
-| American Conquest | Untested | Untested |
+| Cossacks: Back to War | Unsupported (build 2684) | Untested |
+| Cossacks: European Wars | Main menu verified (2686) | Untested |
+| American Conquest | Main menu verified (25924) | Untested |
+| American Conquest: Fight Back | Main menu verified (25925) | Untested |
 
-The verified result covers a manual installation with these settings. The scripts were tested separately on sample files. Gameplay and multiplayer have not been tested. Other editions can have a different file layout. If either required file is missing, stop. Do not rename unrelated files.
+Steam tests on one RTX 4070 PC used manual installation for The Art of War and the published fix.ps1 for the other three successful launches. Only The Art of War had a confirmed black screen before installation. **Back to War** uses bin/csemu.dll. Adding ddraw.dll caused a display error. Replacing csemu.dll caused a missing mciSendCommandA entry point. Leave the original file in place. Gameplay and multiplayer have not been tested. Other editions can have a different file layout. If either required file is missing, stop. Do not rename unrelated files.
 
 ## Install
 
@@ -37,7 +38,7 @@ Keep the other upstream profile entries. No game executables, proprietary DLLs o
 
 ## Русский
 
-**Скачать [ZIP с исправлением](https://github.com/nespaces/cossacks-black-screen-fix/archive/refs/heads/main.zip)**. В Steam-версии «Казаки: Последний довод королей» (The Art of War) после ручной замены библиотеки появилось главное меню. Установку и откат скриптом проверили отдельно на тестовых файлах. Остальные игры и версии GOG пока не проверены.
+**Скачать [ZIP с исправлением](https://github.com/nespaces/cossacks-black-screen-fix/archive/refs/heads/main.zip)**. В Steam-версии «Казаки: Последний довод королей» (The Art of War) после ручной замены библиотеки появилось главное меню. После установки через fix.ps1 главное меню также открылось в European Wars, American Conquest и Fight Back. **Back to War (Steam, сборка 2684) не поддерживается. Не заменяй csemu.dll.** Карты, сетевую игру и версии GOG не проверяли.
 
 1. Закрой игру. Открой папку установки через Steam или GOG. Нужны оба файла **dmcr.exe** и **mdraw.dll**. Если одного нет, эта инструкция не подходит.
 2. Распакуй архив. Скопируй **Install.cmd**, **Restore.cmd** и **fix.ps1** в папку рядом с dmcr.exe.
