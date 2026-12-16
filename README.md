@@ -1,0 +1,49 @@
+# Cossacks black screen fix for Windows
+
+[Download ZIP](https://github.com/nespaces/cossacks-black-screen-fix/archive/refs/heads/main.zip) · [По-русски](#русский) · [Report a result](https://github.com/nespaces/cossacks-black-screen-fix/issues)
+
+For classic DMCR games that start with a black screen. Requires Windows PowerShell 5.1, internet access and a writable game folder containing **both dmcr.exe and the original mdraw.dll**.
+
+| Game | Steam | GOG |
+| --- | --- | --- |
+| Cossacks: The Art of War | Main menu verified on RTX 4070 | Untested |
+| Cossacks: Back to War | Untested | Untested |
+| Cossacks: European Wars | Untested | Untested |
+| American Conquest | Untested | Untested |
+
+The verified result covers a manual installation with these settings. The scripts were tested separately on sample files. Gameplay and multiplayer have not been tested. Other editions can have a different file layout. If either required file is missing, stop. Do not rename unrelated files.
+
+## Install
+
+1. Close all DMCR games. Open the installation folder using Steam → Manage → Browse local files, or GOG Galaxy → Manage installation → Show folder.
+2. Extract the ZIP. Copy **Install.cmd**, **Restore.cmd** and **fix.ps1** together next to dmcr.exe. Keep the original DLL in place.
+3. Double-click **Install.cmd**. Wait for “Installed”, then launch normally. Black side bars preserve the original aspect ratio.
+4. To undo, close the game and run **Restore.cmd**. The old DLL returns and the INI is kept as ddraw.ini.saved-… . Restore before verifying game files or applying another graphics patch.
+
+If another wrapper or backup is detected, installation stops. Keep your backup. If the store replaced the patched DLL, restore will refuse to overwrite it. The launchers use a process-only execution policy override for the local script. Review the three files before running them. No system-wide setting is changed.
+
+## What changes
+
+The installer downloads [cnc-ddraw v7.1.0.0](https://github.com/FunkyFr3sh/cnc-ddraw/releases/tag/v7.1.0.0), checks SHA-256 for the ZIP and DLL, backs up mdraw.dll as mdraw.dll.original and installs the upstream ddraw.dll under the name **mdraw.dll** that this game loads. It adds these settings to the existing [DMCR] section of ddraw.ini for borderless fullscreen with aspect ratio preservation.
+
+```ini
+[DMCR]
+windowed=true
+fullscreen=true
+maintas=true
+```
+
+Keep the other upstream profile entries. No game executables, proprietary DLLs or third-party binaries are distributed here. Credit to [cnc-ddraw contributors](https://github.com/FunkyFr3sh/cnc-ddraw) and [PCGamingWiki](https://www.pcgamingwiki.com/wiki/Cossacks:_The_Art_of_War) for the compatibility workaround.
+
+## Русский
+
+**Скачать [ZIP с исправлением](https://github.com/nespaces/cossacks-black-screen-fix/archive/refs/heads/main.zip)**. В Steam-версии «Казаки: Последний довод королей» (The Art of War) после ручной замены библиотеки появилось главное меню. Установку и откат скриптом проверили отдельно на тестовых файлах. Остальные игры и версии GOG пока не проверены.
+
+1. Закрой игру. Открой папку установки через Steam или GOG. Нужны оба файла **dmcr.exe** и **mdraw.dll**. Если одного нет, эта инструкция не подходит.
+2. Распакуй архив. Скопируй **Install.cmd**, **Restore.cmd** и **fix.ps1** в папку рядом с dmcr.exe.
+3. Запусти **Install.cmd**. Нужен интернет для загрузки cnc-ddraw. После сообщения «Installed» запускай игру как обычно. Полосы по бокам сохраняют пропорции картинки.
+4. Для отката закрой игру и запусти **Restore.cmd**. Он вернёт оригинал из mdraw.dll.original и сохранит настройки отдельным файлом. Сделай это до проверки файлов в Steam или GOG.
+
+Если уже есть резервная копия или другой графический патч, установка остановится. Не удаляй резервную копию. Перед запуском можно проверить код всех трёх файлов. Разрешение на выполнение скрипта действует только в запущенном процессе PowerShell.
+
+[Сообщи о результате](https://github.com/nespaces/cossacks-black-screen-fix/issues) — укажи игру, магазин, версию Windows, видеокарту и удалось ли открыть меню и начать партию. Не прикладывай файлы игры.
