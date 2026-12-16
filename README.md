@@ -59,8 +59,8 @@ Keep the other upstream profile entries. No game executables, proprietary DLLs o
 | DDrawCompat 0.7.2 placed in bin | Same error. No log confirming it loaded |
 | Windows 7 compatibility on csbtw.exe | Black screen |
 | 16-bit color or 256 colors with fullscreen optimizations disabled on dmcr.exe | Black screen |
-| 256 colors alone on dmcr.exe | Menu visible once in three launches. Two black screens |
+| 256 colors alone on dmcr.exe | 0/3 usable launches. The menu appeared once, but the mouse cursor was unresponsive. Two black screens |
 
 The last test used Properties → Compatibility → Reduced color mode → 8-bit (256) color on bin/dmcr.exe. The installer leaves these settings alone. If testing manually, record the original setting and restore it afterward. Please report repeat launches and whether a map loads.
 
-**Back to War в Steam.** Режим 256 цветов для bin/dmcr.exe показал меню только в одном из трёх запусков. Два других запуска дали чёрный экран. Установщик распознаёт игру и завершается без изменений. Не заменяй csemu.dll.
+**Back to War в Steam.** В режиме 256 цветов для bin/dmcr.exe ни один из трёх запусков не позволил начать игру. Один раз появилось меню, но курсор не реагировал. Дважды экран остался чёрным. Установщик распознаёт игру и завершается без изменений. Не заменяй csemu.dll.
