@@ -8,8 +8,8 @@
 | --- | --- | --- |
 | Cossacks: Back to War | 1.35 (Build 2684) · Mouse and map confirmed by player | 1.35 · Player confirmed mouse input and map load in windowed mode |
 | Cossacks: The Art of War | 1.30 (Build 2685) · Main menu verified | 1.30 · Mouse opened Single Player. Editor loaded sample.m3d |
-| Cossacks: European Wars | 1.15new! (Build 2686) · Main menu verified | 1.15 · Mouse opened Single Player and reached player selection |
-| American Conquest | 1.46+ (Build 25924) · Main menu verified | 1.46 · In-game map loaded, player confirmed mouse control |
+| Cossacks: European Wars | 1.15new! (Build 2686) · Main menu verified | 1.15new! · Mouse opened Single Player and reached player selection |
+| American Conquest | 1.46+ (Build 25924) · Main menu verified | 1.46+ · In-game map loaded, player confirmed mouse control |
 | American Conquest: Fight Back | 1.50 (Build 25925) · Main menu verified | 1.50 · Main menu opened, editor loaded mapa.m3d in windowed mode |
 
 **GOG** — All five games reached the main menu without a black screen when launched directly via **dmcr.exe** in the game folder. All five use mdraw.dll. For the Back to War and Fight Back map tests, we set **fullscreen=false** under **[DMCR]** in ddraw.ini, keeping **windowed=true**. The installer defaults to borderless fullscreen. We did not test the GOG launcher or play a match in European Wars, The Art of War or Fight Back.
@@ -48,8 +48,8 @@ Thanks to [cnc-ddraw contributors](https://github.com/FunkyFr3sh/cnc-ddraw) and 
 | --- | --- |
 | Back to War 1.35 | Игрок подтвердил загрузку карты и работу мыши в оконном режиме. |
 | The Art of War 1.30 | Мышью открыли одиночную игру. В редакторе загрузили карту sample.m3d. |
-| European Wars 1.15 | Мышью открыли одиночную игру и дошли до выбора игрока. |
-| American Conquest 1.46 | Загрузилась игровая карта, игрок подтвердил работу мыши. |
+| European Wars 1.15new! | Мышью открыли одиночную игру и дошли до выбора игрока. |
+| American Conquest 1.46+ | Загрузилась игровая карта, игрок подтвердил работу мыши. |
 | American Conquest: Fight Back 1.50 | Открыли главное меню и загрузили карту mapa.m3d в редакторе в оконном режиме. |
 
 Для проверки карт в Back to War и Fight Back из GOG в секции **[DMCR]** файла **ddraw.ini** выставили **fullscreen=false** и оставили **windowed=true**. По умолчанию установщик включает полноэкранный режим без рамок. Обычную партию в European Wars, The Art of War и Fight Back, запуск через лаунчер GOG и сетевую игру не проверяли.
