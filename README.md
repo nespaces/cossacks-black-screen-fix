@@ -16,6 +16,12 @@
 
 Tests ran on one PC with an RTX 4070. Multiplayer, long sessions and repeated map loads remain untested. The Steam Back to War play test used a manual installation. The installer reproduced the DLL hashes and windowed settings in a separate test folder. Installation and rollback were tested for both layouts.
 
+## Optional single-player speed control
+
+[Download Speed Control](https://github.com/nespaces/cossacks-black-screen-fix/releases/download/v1.0.0/Speed-Control-v1.0.0.zip) · [Instructions and test scope](SPEED.md)
+
+Close the game and place Speed.cmd and speed.ps1 beside dmcr.exe. Run Speed.cmd and try 1 (mild), 2 (medium) or 3 (slower). Choose 0 to restore. This uses native game settings independently of the graphics fix. American Conquest support is experimental.
+
 ## Install
 
 Requires Windows PowerShell 5.1, internet access and a writable game folder.
@@ -54,7 +60,13 @@ Thanks to [cnc-ddraw contributors](https://github.com/FunkyFr3sh/cnc-ddraw) and 
 
 Для проверки карт в Back to War и Fight Back из GOG в секции **[DMCR]** файла **ddraw.ini** выставили **fullscreen=false** и оставили **windowed=true**. По умолчанию установщик включает полноэкранный режим без рамок. Обычную партию в European Wars, The Art of War и Fight Back, запуск через лаунчер GOG и сетевую игру не проверяли.
 
-### Установка
+### Если игра идёт слишком быстро
+
+[Скачать отдельный архив скорости](https://github.com/nespaces/cossacks-black-screen-fix/releases/download/v1.0.0/Speed-Control-v1.0.0.zip) · [Инструкция и результаты проверки](SPEED.md#русский)
+
+Закрой игру, положи Speed.cmd и speed.ps1 рядом с dmcr.exe и запусти Speed.cmd. Выбери 1, 2 или 3 для замедления, 0 для отката. Для American Conquest режим экспериментальный. Установка графического фикса не меняет скорость.
+
+### Установка графического фикса
 
 1. Закрой игры. В Steam открой «Управление» → «Просмотреть локальные файлы».
 2. [Скачай ZIP](https://github.com/nespaces/cossacks-black-screen-fix/archive/refs/heads/main.zip) и распакуй отдельно. Скопируй **Install.cmd**, **Restore.cmd**, **fix.ps1** и **btw-bridge.dll** в папку игры. Для Back to War из Steam подходит корень игры или bin. Для остальных игр нужна папка с dmcr.exe и оригинальной mdraw.dll.
