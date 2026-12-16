@@ -1,0 +1,18 @@
+LIBRARY csemu.dll
+EXPORTS
+    DirectDrawCreate=ddraw.DirectDrawCreate
+    mciGetErrorStringA=winmm.mciGetErrorStringA
+    mciSendCommandA=winmm.mciSendCommandA
+    mixerClose=winmm.mixerClose
+    mixerGetControlDetailsA=winmm.mixerGetControlDetailsA
+    mixerGetLineControlsA=winmm.mixerGetLineControlsA
+    mixerGetLineInfoA=winmm.mixerGetLineInfoA
+    mixerGetNumDevs=winmm.mixerGetNumDevs
+    mixerOpen=winmm.mixerOpen
+    mixerSetControlDetails=winmm.mixerSetControlDetails
+    mmioAscend=winmm.mmioAscend
+    mmioClose=winmm.mmioClose
+    mmioDescend=winmm.mmioDescend
+    mmioOpenA=winmm.mmioOpenA
+    mmioRead=winmm.mmioRead
+    waveInGetDevCapsA=winmm.waveInGetDevCapsA

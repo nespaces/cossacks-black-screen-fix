@@ -2,65 +2,49 @@
 
 [Download ZIP](https://github.com/nespaces/cossacks-black-screen-fix/archive/refs/heads/main.zip) · [По-русски](#русский) · [Report a result](https://github.com/nespaces/cossacks-black-screen-fix/issues)
 
-For classic DMCR games that start with a black screen. Requires Windows PowerShell 5.1, internet access and a writable game folder containing **both dmcr.exe and the original mdraw.dll**.
+**Back to War 1.35 (Steam)** — launch **bin/dmcr.exe directly** after installation. The Steam launcher csbtw.exe left a splash screen over the menu in our test.
 
-| Game | Steam | GOG |
+| Game | Steam test on one RTX 4070 PC | GOG |
 | --- | --- | --- |
-| Cossacks: The Art of War | Main menu verified on RTX 4070 | Untested |
-| Cossacks: Back to War | Unsupported (build 2684) | Untested |
+| Cossacks: Back to War 1.35 | Mouse and map confirmed by player (build 2684) | Untested |
+| Cossacks: The Art of War | Main menu verified | Untested |
 | Cossacks: European Wars | Main menu verified (2686) | Untested |
 | American Conquest | Main menu verified (25924) | Untested |
 | American Conquest: Fight Back | Main menu verified (25925) | Untested |
 
-Steam tests on one RTX 4070 PC used manual installation for The Art of War and the published fix.ps1 for the other three successful launches. Only The Art of War had a confirmed black screen before installation. **Back to War** uses bin/csemu.dll. Adding ddraw.dll caused a display error. Replacing csemu.dll caused a missing mciSendCommandA entry point. Leave the original file in place. Gameplay and multiplayer have not been tested. Other editions can have a different file layout. If either required file is missing, stop. Do not rename unrelated files.
+Multiplayer, long sessions and repeated map loads remain untested. The Back to War play test used a manual installation. The installer reproduced the DLL hashes and windowed settings in a separate test folder. Installation and rollback were tested for both layouts.
 
 ## Install
 
-1. Close all DMCR games. Open the installation folder using Steam → Manage → Browse local files, or GOG Galaxy → Manage installation → Show folder.
-2. Extract the ZIP. Copy **Install.cmd**, **Restore.cmd** and **fix.ps1** together next to dmcr.exe. Keep the original DLL in place.
-3. Double-click **Install.cmd**. Wait for “Installed”, then launch normally. Black side bars preserve the original aspect ratio.
-4. To undo, close the game and run **Restore.cmd**. The old DLL returns and the INI is kept as ddraw.ini.saved-… . Restore before verifying game files or applying another graphics patch.
+Requires Windows PowerShell 5.1, internet access and a writable game folder.
 
-If another wrapper or backup is detected, installation stops. Keep your backup. If the store replaced the patched DLL, restore will refuse to overwrite it. The launchers use a process-only execution policy override for the local script. Review the three files before running them. No system-wide setting is changed.
+1. Close the games. In Steam choose Manage → Browse local files.
+2. Extract the ZIP somewhere separate. Copy **Install.cmd**, **Restore.cmd**, **fix.ps1** and **btw-bridge.dll** together into the game folder. For Back to War use the folder containing bin or bin itself. For other games use the folder containing dmcr.exe and the original mdraw.dll.
+3. Run **Install.cmd** and wait for “Installed”. For Back to War open **bin/dmcr.exe** in File Explorer. Other games start as usual.
+4. To undo, close the game and run **Restore.cmd** before verifying game files or installing another patch. It restores the original DLL, removes the Back to War ddraw.dll and saves ddraw.ini as ddraw.ini.saved-… .
+
+If the installer detects an existing backup or graphics wrapper, keep the backup and check which patch is installed. The launchers set PowerShell execution policy for their own process only. Review the scripts before running.
 
 ## What changes
 
-The installer downloads [cnc-ddraw v7.1.0.0](https://github.com/FunkyFr3sh/cnc-ddraw/releases/tag/v7.1.0.0), checks SHA-256 for the ZIP and DLL, backs up mdraw.dll as mdraw.dll.original and installs the upstream ddraw.dll under the name **mdraw.dll** that this game loads. It adds these settings to the existing [DMCR] section of ddraw.ini for borderless fullscreen with aspect ratio preservation.
+Both paths download [cnc-ddraw 7.1.0.0](https://github.com/FunkyFr3sh/cnc-ddraw/releases/tag/v7.1.0.0) and verify SHA-256 for the ZIP and DLL. Both use the upstream DMCR profile with windowed=true and maintas=true.
 
-```ini
-[DMCR]
-windowed=true
-fullscreen=true
-maintas=true
-```
+- **Back to War** checks the original csemu.dll hash, renames it to csemu.dll.original, copies btw-bridge.dll to csemu.dll and installs cnc-ddraw as ddraw.dll with fullscreen=false. The bridge forwards DirectDrawCreate to ddraw and multimedia calls to Windows winmm. Simply renaming cnc-ddraw to csemu.dll omits the audio functions required at startup.
+- **Other games** keep mdraw.dll.original and load cnc-ddraw under the name mdraw.dll with fullscreen=true for borderless fullscreen.
 
-Keep the other upstream profile entries. No game executables, proprietary DLLs or third-party binaries are distributed here. Credit to [cnc-ddraw contributors](https://github.com/FunkyFr3sh/cnc-ddraw) and [PCGamingWiki](https://www.pcgamingwiki.com/wiki/Cossacks:_The_Art_of_War) for the compatibility workaround.
+The original dmcr.exe stays intact. No game binaries are included. The bundled 2 KiB bridge is an x86 export table with no entry point. Its source is [csemu.def](csemu.def). With Zig 0.13.0 on PATH, run [build.ps1](build.ps1) in a separate source checkout to produce csemu.dll. Build timestamps may change the hash. The installer pins the tested binary.
+
+Thanks to [cnc-ddraw contributors](https://github.com/FunkyFr3sh/cnc-ddraw) and [PCGamingWiki](https://www.pcgamingwiki.com/wiki/Cossacks:_The_Art_of_War).
 
 ## Русский
 
-**Скачать [ZIP с исправлением](https://github.com/nespaces/cossacks-black-screen-fix/archive/refs/heads/main.zip)**. В Steam-версии «Казаки: Последний довод королей» (The Art of War) после ручной замены библиотеки появилось главное меню. После установки через fix.ps1 главное меню также открылось в European Wars, American Conquest и Fight Back. **Back to War (Steam, сборка 2684) не поддерживается. Не заменяй csemu.dll.** Карты, сетевую игру и версии GOG не проверяли.
+**«Казаки: Снова война» 1.35 из Steam** — после установки запускай **bin\dmcr.exe** напрямую. При запуске через csbtw.exe заставка оставалась поверх меню. В оконном режиме при прямом запуске игрок подтвердил работу мыши и загрузку карты. В остальных играх из таблицы проверено главное меню. GOG и сетевую игру пока не проверяли.
 
-1. Закрой игру. Открой папку установки через Steam или GOG. Нужны оба файла **dmcr.exe** и **mdraw.dll**. Если одного нет, эта инструкция не подходит.
-2. Распакуй архив. Скопируй **Install.cmd**, **Restore.cmd** и **fix.ps1** в папку рядом с dmcr.exe.
-3. Запусти **Install.cmd**. Нужен интернет для загрузки cnc-ddraw. После сообщения «Installed» запускай игру как обычно. Полосы по бокам сохраняют пропорции картинки.
-4. Для отката закрой игру и запусти **Restore.cmd**. Он вернёт оригинал из mdraw.dll.original и сохранит настройки отдельным файлом. Сделай это до проверки файлов в Steam или GOG.
+1. Закрой игры. В Steam открой «Управление» → «Просмотреть локальные файлы».
+2. [Скачай ZIP](https://github.com/nespaces/cossacks-black-screen-fix/archive/refs/heads/main.zip) и распакуй отдельно. Скопируй **Install.cmd**, **Restore.cmd**, **fix.ps1** и **btw-bridge.dll** в папку игры. Для Back to War подходит корень игры или bin. Для остальных игр нужна папка с dmcr.exe и оригинальной mdraw.dll.
+3. Запусти **Install.cmd**. Дождись «Installed». Для загрузки cnc-ddraw нужен интернет. В Back to War открывай **bin\dmcr.exe**, остальные игры запускай как обычно.
+4. Для отката закрой игру и запусти **Restore.cmd** до проверки файлов в Steam. Скрипт вернёт оригинальную библиотеку и сохранит настройки отдельным файлом.
 
-Если уже есть резервная копия или другой графический патч, установка остановится. Не удаляй резервную копию. Перед запуском можно проверить код всех трёх файлов. Разрешение на выполнение скрипта действует только в запущенном процессе PowerShell.
+Не удаляй резервную копию csemu.dll.original или mdraw.dll.original. Если установлен другой графический патч, сначала проверь его инструкцию по откату. Установщик не меняет dmcr.exe.
 
-[Сообщи о результате](https://github.com/nespaces/cossacks-black-screen-fix/issues) — укажи игру, магазин, версию Windows, видеокарту и удалось ли открыть меню и начать партию. Не прикладывай файлы игры.
-
-## Back to War — Steam build 2684
-
-**No reliable fix confirmed.** The installer now stops in both the Steam game folder and its bin subfolder. Keep the original csemu.dll.
-
-| Test on Windows with RTX 4070 | Result |
-| --- | --- |
-| cnc-ddraw 7.1.0.0 with GDI and resolutions=0 | Loading error for 1024×768×8 |
-| DDrawCompat 0.7.2 placed in bin | Same error. No log confirming it loaded |
-| Windows 7 compatibility on csbtw.exe | Black screen |
-| 16-bit color or 256 colors with fullscreen optimizations disabled on dmcr.exe | Black screen |
-| 256 colors alone on dmcr.exe | 0/3 usable launches. The menu appeared once, but the mouse cursor was unresponsive. Two black screens |
-
-The last test used Properties → Compatibility → Reduced color mode → 8-bit (256) color on bin/dmcr.exe. The installer leaves these settings alone. If testing manually, record the original setting and restore it afterward. Please report repeat launches and whether a map loads.
-
-**Back to War в Steam.** В режиме 256 цветов для bin/dmcr.exe ни один из трёх запусков не позволил начать игру. Один раз появилось меню, но курсор не реагировал. Дважды экран остался чёрным. Установщик распознаёт игру и завершается без изменений. Не заменяй csemu.dll.
+[Сообщить о результате](https://github.com/nespaces/cossacks-black-screen-fix/issues) — укажи версию игры, магазин, Windows, видеокарту, работает ли мышь и загрузилась ли карта.
