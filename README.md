@@ -6,11 +6,11 @@
 
 | Game | Steam | GOG |
 | --- | --- | --- |
-| Cossacks: Back to War 1.35 | Mouse and map confirmed by player (build 2684) | 1.35 · Player confirmed mouse input and map load in windowed mode |
-| Cossacks: The Art of War | Main menu verified | 1.30 · Mouse opened Single Player. Editor loaded sample.m3d |
-| Cossacks: European Wars | Main menu verified (2686) | 1.15 · Mouse opened Single Player and reached player selection |
-| American Conquest | Main menu verified (25924) | 1.46 · In-game map loaded, player confirmed mouse control |
-| American Conquest: Fight Back | Main menu verified (25925) | 1.50 · Main menu opened, editor loaded mapa.m3d in windowed mode |
+| Cossacks: Back to War | 1.35 (Build 2684) · Mouse and map confirmed by player | 1.35 · Player confirmed mouse input and map load in windowed mode |
+| Cossacks: The Art of War | 1.30 (Build 2685) · Main menu verified | 1.30 · Mouse opened Single Player. Editor loaded sample.m3d |
+| Cossacks: European Wars | 1.15new! (Build 2686) · Main menu verified | 1.15 · Mouse opened Single Player and reached player selection |
+| American Conquest | 1.46+ (Build 25924) · Main menu verified | 1.46 · In-game map loaded, player confirmed mouse control |
+| American Conquest: Fight Back | 1.50 (Build 25925) · Main menu verified | 1.50 · Main menu opened, editor loaded mapa.m3d in windowed mode |
 
 **GOG** — All five games reached the main menu without a black screen when launched directly via **dmcr.exe** in the game folder. All five use mdraw.dll. For the Back to War and Fight Back map tests, we set **fullscreen=false** under **[DMCR]** in ddraw.ini, keeping **windowed=true**. The installer defaults to borderless fullscreen. We did not test the GOG launcher or play a match in European Wars, The Art of War or Fight Back.
 
