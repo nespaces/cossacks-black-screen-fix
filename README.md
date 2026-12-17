@@ -1,4 +1,4 @@
-# Cossacks black screen fix for Windows (Actually 16.12.2026)
+# Cossacks black screen fix for Windows (Relevant 16.12.2026)
 
 [Download ZIP](https://github.com/nespaces/cossacks-black-screen-fix/releases/download/v1.0.0/Black-Screen-Fix-v1.0.0.zip) · [По-русски](#русский) · [Report a result](https://github.com/nespaces/cossacks-black-screen-fix/issues)
 
